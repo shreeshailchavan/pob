@@ -7,9 +7,9 @@ $fetch = "SELECT *FROM staff WHERE firstname = ? AND middlename = ? AND lastname
 $res = mysqli_execute_query($connection,$fetch,[$body[1],$body[2],$body[3],$body[11],$body[13],$body[14]]);
 if($res){
     $_SESSION['error'] = "Staff already exists";
-    // header("Location: /rse/src/addstaff.php");
-    // exit();
-}
+    header("Location: /rse/src/addstaff.php");
+    exit();
+}else{
 $query = "INSERT INTO staff VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 $res = mysqli_execute_query($connection,$query,$body);
 print_r($res);
@@ -22,6 +22,7 @@ else{
     $_SESSION['error'] = "Something went wrong";
     // header("Location: /rse/src/addstaff.php");
     // exit();
+}
 }
 }
 

@@ -34,7 +34,7 @@ function put_rate($examtype,$rate,$id){
 
 }
 
-if($_SERVER['REQUEST_METHOD'] == 'POST' && $_GET['id']){
+if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_GET['id'])){
     $examtype = $_POST['examtype'];
     $rate = $_POST['rate'];
     $id = $_GET['id'];

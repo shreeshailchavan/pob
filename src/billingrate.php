@@ -75,7 +75,7 @@ if($_SERVER['REQUEST_METHOD'] == 'GET' && isset($_GET['id'])){
 </div>
 <div class="card shadow-lg p-4 mt-4 bg-sec col-md-7 col-12">
     <div class="card-body">
-        <table class="table table-bordered border-dark">
+        <table class="table table-bordered border-dark table-responsive">
             <thead>
                 <tr>
                     <td class="bg-prim text-white">Sr. no.</td>

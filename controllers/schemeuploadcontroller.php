@@ -10,14 +10,14 @@ function addScheme($rows){
 
     $values = [];
     foreach ($rows as $row) {
-        $values[] = "('{$row['path']}', '{$row['program_code']}', '{$row['course_code']}', '{$row['term']}', '{$row['course_name']}', '{$row['internal_external']}')";
+        $values[] = "('{$row['path']}', '{$row['program_code']}', '{$row['course_code']}', '{$row['course_name']}','{$row['term']}', '{$row['internal_external']}')";
     }
 
     $sql = "INSERT INTO courses (path, program_code, course_code, term, course_name, internal_external) VALUES " . implode(", ", $values);
     
     if (mysqli_query($connection, $sql)) {
         echo "Row inserted successfully!<br>";
-        header('Location: ../src/schemeupload.php');
+        header('Location: /rse/src/schemeupload.php');
 
     } else {
         echo "Error: " . mysqli_error($connection) . "<br>";
@@ -32,16 +32,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $path = $_POST["path$i"];
         $programCode = $_POST["programcode$i"];
         $courseCode = $_POST["coursecode$i"];
-        $term = $_POST["term$i"];
         $courseName = $_POST["coursename$i"];
+        $term = $_POST["term$i"];
         $internalExternal = $_POST["internalexternal$i"];
 
         $rows[] = [
             'path' => $path,
             'program_code' => $programCode,
             'course_code' => $courseCode,
-            'term' => $term,
             'course_name' => $courseName,
+            'term' => $term,
             'internal_external' => $internalExternal
         ];
     }

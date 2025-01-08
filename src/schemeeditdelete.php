@@ -22,7 +22,7 @@ require_once('components/session.php');
                 </select>
             </div>
 
-            <table id="scheme" class="table table-bordered border-dark">
+            <table id="scheme" class="table table-bordered border-dark table-responsive">
                 <thead>
                     <tr>
                         <td class="bg-prim text-white">Sr no.</td>
@@ -55,6 +55,7 @@ require_once('components/session.php');
                             </select>
                         </td>
                         <td><input class="form-control" placeholder="Course Code" type="text" name="<?= "coursecode".$count ?>" id="" disabled></td>
+                        <td><input class="form-control" placeholder="Course Name" type="text" name="<?= "coursename".$count ?>" id="" disabled></td>
                         <td>
                             <select class="form-control bg" name="<?= "term".$count ?>" id="" disabled>
                                 <option value="" selected disabled>Term</option>
@@ -66,7 +67,6 @@ require_once('components/session.php');
                                 <option value="6">6</option>
                             </select>
                         </td>
-                        <td><input class="form-control" placeholder="Course Name" type="text" name="<?= "coursename".$count ?>" id="" disabled></td>
                         <td>
                             <select class="form-control bg" name="<?= "internalexternal".$count ?>" id="" disabled>
                                 <option value="" selected disabled>Internal/External</option>

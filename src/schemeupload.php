@@ -9,7 +9,7 @@ require_once('components/session.php');
     <h5 class="card-title text-center text-prim text-uppercase">Add Scheme</h5>
     <p class="card-text text-primary"></p>
 
-<form action="../../../rse/controllers/schemeuploadcontroller.php" method="post">
+<form action="/rse/controllers/schemeuploadcontroller.php" method="post">
  <table id="scheme" class="table table-bordered border-dark">
   <thead>
     <tr>
@@ -17,8 +17,8 @@ require_once('components/session.php');
         <td  class="bg-prim text-white">Path</td>
         <td  class="bg-prim text-white">Program Code</td>
         <td  class="bg-prim text-white">Course Code</td>
-        <td  class="bg-prim text-white">Term</td>
         <td  class="bg-prim text-white">Course Name</td>
+        <td  class="bg-prim text-white">Term</td>
         <td  class="bg-prim text-white">Internal/External</td>
     </tr>
   </thead>
@@ -40,6 +40,7 @@ require_once('components/session.php');
             <option value="8">Electronics and Telecommunication</option>
         </select></td>
         <td><input  class="form-control" placeholder="course code" type="text" name="<?= "coursecode".$count ?>" id=""></td>
+        <td><input  class="form-control " placeholder="course name" type="text" name="<?= "coursename".$count ?>" id=""></td>
         <td><select class="form-control bg"  name="<?= "term".$count ?>" id="">
             <option value=""selected disabled>Term</option>
             <option value="1">1</option>
@@ -51,7 +52,6 @@ require_once('components/session.php');
       
         </select></td>
      
-        <td><input  class="form-control " placeholder="course name" type="text" name="<?= "coursename".$count ?>" id=""></td>
         <td><select class="form-control bg" name="<?= "internalexternal".$count ?>" id="">
             <option value=""selected disabled>Internal/External</option>
             <option value="1">Internal Oral</option>
@@ -116,6 +116,7 @@ function addTableRows() {
             <option value="8">Electronics and Telecommunication</option>
         </select></td>
         <td><input  class="form-control" placeholder="course code" type="text" name="coursecode${rowCount}" id=""></td>
+        <td><input  class="form-control" placeholder="course name" type="text" name="coursename${rowCount}" id=""></td>
         <td><select class="form-control bg"  name="term${rowCount}" id="">
             <option value=""selected disabled>Term</option>
             <option value="1">1</option>
@@ -127,7 +128,6 @@ function addTableRows() {
       
         </select></td>
      
-        <td><input  class="form-control" placeholder="course name" type="text" name="coursename${rowCount}" id=""></td>
         <td><select class="form-control bg" name="internalexternal${rowCount}" id="">
             <option value=""selected disabled>Internal/External</option>
             <option value="1">Internal Oral</option>

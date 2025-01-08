@@ -37,6 +37,9 @@
           <li class="nav-item dashbord-items">
             <a class="nav-link button" href="../../../rse/src/editstaff.php">Edit Staff Member</a>
           </li>
+          <li class="nav-item dashbord-items">
+            <a class="nav-link button" href="/rse/src/institutes.php">Institutes</a>
+          </li>
         </ul>
       </div>
     </div>
