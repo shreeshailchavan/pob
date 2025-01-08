@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+
+*{
+  font-family: "Quicksand", serif;
+  font-weight: 700;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+:root {
+    --dark: #45260a;     
+    --prim: #e67e22;     
+    --sec: #eb974eee;      
+    --bg: #faefd3;
+}
+
+
+.text-prim{
+    color: white;
+    font-weight: 900;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+.bg{
+    background-color: var(--bg) !important;
+}
+.bg-prim{
+    background-color: var(--prim) !important;
+}
+.bg-sec{
+    background-color: var(--sec) !important;
+}
+.bg-dark-border{
+    border:solid 2px var(--dark) !important;
+    outline: none;
+}
+.border-dark{
+    border: var(--dark) 1.7px solid;
+}
+
+.button {
+    background-color: var(--prim);
+    color: #fff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    transform: skewX(-45deg);
+}
+.button:hover {
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+.button:hover::before {
+    left: 100%;
+}
+.button:active {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.button-sec{
+    background-color: var(--sec);
+    color: #000000;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: solid 2px var(--dark);
+}
+.button-sec:hover{
+    background-color: red;
+    color: #ffffff;
+    border: solid 2px var(--dark);
+}
+.navbar-toggler {
+    border: none;
+    outline: none;
+    box-shadow: none !important;
+}
+
+.navbar-toggler:focus, 
+.navbar-toggler:active {
+    outline: none;
+    border: none;
+    box-shadow: none !important;
+}
+
+.navbar-toggler:focus-visible {
+    outline: none;
+    box-shadow: none !important;
+}
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+.text-sm{
+    font-size: .7em;
+}
+
+
+.outline-btn-prim {
+    background-color: var(--sec);
+    color: #000000;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    outline: solid 2px var(--dark);
+    outline-offset: -4px;
+}
+.outline-btn-prim::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg, 
+        transparent, 
+        rgba(255,255,255,0.3), 
+        transparent
+    );
+    transition: all 0.6s ease;
+}
+
+.outline-btn-prim:hover {
+    background-color: var(--dark);
+    color: #ffffff;
+    outline-color: var(--sec);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.outline-btn-prim:hover::before {
+    left: 100%;
+}
+
+.outline-btn-prim:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.form-control{
+    border: solid 2px var(--dark) !important;
+    outline: none !important;
+}
+.form-control:focus{
+    outline: none !important;
+    box-shadow: none !important;
+}
+.dropdown-menu{
+    background-color: var(--sec);
+    transition: 200ms;
+}
+
+
+.nav-link {
+    padding: .4rem;
+    margin: .4rem;
+}
+
+.dashbord-items:hover .nav-link {
+    color: #B6BBC4;
+    transition: 200ms;
+}
+
+.dashbord-items {
+    width: 90%;
+    color: var(--dark);
+    transition: 200ms;
+}
+
+
+.dashbord-items:hover .nav-link {
+    color: #B6BBC4;
+    filter: none;
+}
+
+.mr-2 { padding-right: 2rem; }
+
+.dropdown-menu{
+    transition: 700ms !important;
+}
+.dropdown-item{
+    transition: 1s !important;
+}
