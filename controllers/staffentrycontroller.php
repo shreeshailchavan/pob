@@ -5,7 +5,7 @@ function create_staff($body){
     global $connection;
 $fetch = "SELECT *FROM staff WHERE firstname = ? AND middlename = ? AND lastname = ? AND mobileno = ? AND adharno = ? AND panno = ?";
 $res = mysqli_execute_query($connection,$fetch,[$body[1],$body[2],$body[3],$body[11],$body[13],$body[14]]);
-if($res){
+if(mysqli_num_rows($res) > 0){
     $_SESSION['error'] = "Staff already exists";
     header("Location: /rse/src/addstaff.php");
     exit();
@@ -15,13 +15,13 @@ $res = mysqli_execute_query($connection,$query,$body);
 print_r($res);
 if($res){
     $_SESSION['success'] = "Success";
-    // header("Location: /rse/src/addstaff.php");
-    // exit();
+    header("Location: /rse/src/addstaff.php");
+    exit();
 }
 else{
     $_SESSION['error'] = "Something went wrong";
-    // header("Location: /rse/src/addstaff.php");
-    // exit();
+    header("Location: /rse/src/addstaff.php");
+    exit();
 }
 }
 }

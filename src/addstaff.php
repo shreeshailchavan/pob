@@ -2,8 +2,11 @@
 require_once("components/header.php");
 require_once("components/includes.php");
 require_once('components/session.php');
+require_once('../models/connect.php');
+$res = mysqli_query($connection,"SELECT *FROM institutes;");
+$insts = mysqli_fetch_all($res,MYSQLI_ASSOC);
 ?>
-
+<?= $_SESSION['error'];?>
 <div class="bg d-flex justify-content-center align-items-start pt-5 mt-4 pb-4 min-vh-100">
     <div class="card shadow-lg mt-4 p-5 py-sm-2 px-sm-2 col-md-10 col-lg-8 col-sm-12 mb-4 bg-sec">
         <h5 class="card-title text-center mb-4 text-prim">Add Staff Members</h5>
@@ -102,11 +105,20 @@ require_once('components/session.php');
                 <div class="row mb-3">
                     <div class="col-md-6"> 
                         <label for="instituteCode">Institute Code</label> 
-                        <input type="text" name="institutecode" class="form-control" placeholder="Institute Code" aria-label="Institute Code"> 
+                        <select name="institutecode" class="form-control" id="institutecode" required>
+                            <option value="" selected disabled>Institute Code</option>
+                            <?php
+                            for($i = 0;$i<count($insts);$i++){
+                                ?>
+                                <option value="<?= $insts[$i]['code']?>"><?= $insts[$i]['code']?></option>
+                                <?php
+                            }
+                            ?>
+                        </select> 
                     </div>
                     <div class="col-md-6"> 
                         <label for="instituteName">Institute Name</label> 
-                        <input type="text" name="institutename" class="form-control" placeholder="Institute Name" aria-label="Institute Name"> 
+                        <input type="text" name="institutename" id="institutename" class="form-control" placeholder="Institute Name" aria-label="Institute Name" readonly> 
                     </div>
                 </div>
                 <div class="row mb-3">
@@ -151,4 +163,21 @@ require_once('components/session.php');
         </div>
     </div>
 </div>
+<script>
+    const institutes = <?= json_encode($insts) ?>;
+    let instituteName = document.getElementById("institutename");
+    const instituteCode = document.getElementById("institutecode");
+    instituteCode.addEventListener("change",()=>{
+        const instname = setInstituteName();
+        instituteName.value = instname;
+
+    })
+
+    function setInstituteName(){
+        const code = instituteCode.value;
+        const result = institutes.filter(inst => inst.code == code)        
+        return result[0].name;
+    }
+    
+</script>
 <?php require_once('components/footer.php'); ?>

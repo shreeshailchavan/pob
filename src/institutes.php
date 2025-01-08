@@ -5,34 +5,6 @@ require_once('components/session.php');
 require_once('../models/connect.php');
 $insts = mysqli_query($connection,"SELECT *FROM institutes",0);
 
-// function get_examtype($id){
-//     $examtype;
-//     switch ($id) {
-//         case 1:
-//             $examtype="In-Oral";
-//             break;
-//         case 2:
-//             $examtype="Ex-Oral";
-//             break;
-//         case 3:
-//             $examtype="In-Practical";
-//             break;
-//         case 4:
-//             $examtype="Ex-Practical";
-//             break;
-//         case 5:
-//             $examtype="In- Oral & Pracrical";
-//             break;
-//         case 6:
-//             $examtype="Ex- Oral & Pracrical";
-//             break;
-//         case 7:
-//             $examtype="Internship Oral";
-//             break;
-//     }
-//     return $examtype;
-// }
-
 $data = [];
 function set_examtype($id){
 
